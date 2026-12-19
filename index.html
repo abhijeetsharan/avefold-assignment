@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abhijeet Sharan | Software Developer</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      color-scheme: light;
+      --page: #edf3fa;
+      --card: #fff;
+      --ink: #15243d;
+      --muted: #556680;
+      --line: #dce4ef;
+      --avatar: #dfecff;
+      --initials: #214f94;
+      --accent: #215bb0;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0b1220;
+      --card: #162338;
+      --ink: #f2f6ff;
+      --muted: #b4c4da;
+      --line: #33445d;
+      --avatar: #263e63;
+      --initials: #d8e9ff;
+      --accent: #b9d5ff;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100%, 38rem);
+      min-width: 0;
+      overflow: hidden;
+      background: var(--card);
+      border-radius: 26px;
+      text-align: center;
+      box-shadow: 0 24px 64px -22px #0b254f38, 0 3px 10px #0b254f0a;
+    }
+
+    .cover { position: relative; }
+
+    #landscape {
+      display: block;
+      width: 100%;
+      height: clamp(9rem, 32vw, 12.5rem);
+      object-fit: cover;
+      background: var(--avatar);
+    }
+
+    #theme {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      width: 84px;
+      height: 44px;
+      padding: 2px;
+      border: 0;
+      border-radius: 24px;
+      background: var(--card);
+      color: var(--muted);
+      box-shadow: 0 2px 10px #0b254f20;
+      cursor: pointer;
+    }
+
+    #theme:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    #theme::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    #theme[aria-checked="true"]::before { transform: translateX(40px); }
+    #theme[aria-checked="false"] .sun,
+    #theme[aria-checked="true"] .moon { color: var(--card); }
+
+    .sun, .moon {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+    }
+
+    .sun {
+      width: 11px;
+      height: 11px;
+      border: 2px solid;
+      margin: 3.5px;
+    }
+
+    .sun::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      background: repeating-conic-gradient(from -6deg, currentColor 0 12deg, transparent 12deg 45deg);
+      mask: radial-gradient(transparent 7px, black 7.5px 10px, transparent 10.5px);
+    }
+
+    .moon {
+      box-shadow: inset 6px -4px;
+      transform: rotate(-15deg);
+    }
+
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 7rem;
+      aspect-ratio: 1;
+      margin: -3.5rem auto 14px;
+      border: 6px solid var(--card);
+      border-radius: 50%;
+      background: var(--avatar);
+      color: var(--initials);
+      font-size: 2.4rem;
+      font-weight: 650;
+      letter-spacing: -.055em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 5.8vw, 2.25rem);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 1.125rem;
+    }
+
+    section { padding: 30px 32px 40px; }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: .9rem;
+      font-weight: 550;
+    }
+
+    h2::before, h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-weight: 550;
+      letter-spacing: -.015em;
+    }
+
+    li canvas { width: 56px; height: 40px; }
+
+    @media (max-width: 34rem) {
+      main { border-radius: 20px; }
+      section { padding: 24px 22px 30px; }
+      h2 { margin-bottom: 16px; }
+      ul { grid-template-columns: 1fr; gap: 14px; justify-items: center; }
+      li { flex-direction: row; width: min(100%, 13rem); gap: 18px; }
+      li canvas { width: 48px; height: 34px; }
+      .avatar { width: 6rem; margin-top: -3rem; font-size: 2rem; }
+      #theme { top: 12px; right: 12px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      body, main, .avatar, #theme { transition: background-color .25s, color .25s; }
+      #theme::before { transition: transform .2s ease, background-color .2s; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="name">
+    <div class="cover">
+      <canvas id="landscape" width="1800" height="600" aria-hidden="true"></canvas>
+      <button id="theme" type="button" role="switch" aria-label="Dark mode" aria-checked="false">
+        <span class="sun" aria-hidden="true"></span>
+        <span class="moon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="avatar" aria-hidden="true">AS</div>
+    <h1 id="name">Abhijeet Sharan</h1>
+    <p>Software Developer</p>
+    <section aria-labelledby="skills">
+      <h2 id="skills">Technical skills</h2>
+      <ul>
+        <li><canvas id="react" width="168" height="120" aria-hidden="true"></canvas>React.js &amp; Next.js</li>
+        <li><canvas id="java" width="168" height="120" aria-hidden="true"></canvas>Java (Spring Boot)</li>
+        <li><canvas id="go" width="168" height="120" aria-hidden="true"></canvas>Golang</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // Draw at three times the display resolution for crisp lines on high-density screens.
+    function drawingContext(id) {
+      const context = document.getElementById(id).getContext("2d");
+      context.setTransform(3, 0, 0, 3, 0, 0);
+      context.clearRect(0, 0, context.canvas.width / 3, context.canvas.height / 3);
+      return context;
+    }
+
+    function drawSkills(dark) {
+      const react = drawingContext("react");
+      react.strokeStyle = react.fillStyle = dark ? "#61dafb" : "#00a6d5";
+      react.lineWidth = 2;
+      react.beginPath();
+      react.arc(28, 20, 3.6, 0, Math.PI * 2);
+      react.fill();
+      for (let angle = 0; angle < 3; angle++) {
+        react.beginPath();
+        react.ellipse(28, 20, 21, 8, angle * Math.PI / 3, 0, Math.PI * 2);
+        react.stroke();
+      }
+
+      const java = drawingContext("java");
+      java.fillStyle = dark ? "#ff995e" : "#eb5928";
+      java.fill(new Path2D("M29 0 C35 8 13 10 26 21 C17 10 37 10 29 0 M37 6 C18 13 35 17 27 23 C40 17 21 15 37 6"));
+      java.fillStyle = dark ? "#82cbff" : "#3477a1";
+      java.fill(new Path2D(`
+        M22 20 C4 23 24 27 36 22 C27 23 10 23 22 20
+        M20 25 C12 29 28 31 35 27 L32 26 C22 28 16 27 20 25
+        M21 30 C14 34 29 36 34 32 L31 31 C22 33 19 31 21 30
+        M36 21 C45 18 44 27 35 29 C42 25 41 21 36 21
+        M16 33 C-2 38 35 40 41 34 C32 37 5 36 16 33
+        M18 39 C31 41 44 38 44 35 C40 38 30 39 18 39`));
+
+      const go = drawingContext("go");
+      go.fillStyle = dark ? "#52d7ef" : "#00a9c5";
+      go.fill(new Path2D(`
+        M4 14 H13 L11 16 H2 Z M1 18 H10 L9 20 H0 Z M5 22 H9 L9 24 H4 Z
+        M33 14 L27 16 C24 10 15 15 16 22 C17 28 24 26 26 23 H20 L22 18 H34
+        C33 32 15 36 11 26 C6 13 26 1 33 14 Z
+        M44 31 C28 31 33 9 46 9 C62 9 57 31 44 31
+        M44 25.5 C50 25.5 53 14.5 46 14.5 C40 14.5 37 25.5 44 25.5`), "evenodd");
+    }
+
+    function drawLandscape(dark) {
+      const ctx = drawingContext("landscape");
+      // A repeatable sequence keeps the same mountains and trees in both themes.
+      let seed = 42;
+      function random() {
+        seed = seed * 16807 % 2147483647;
+        return seed / 2147483647;
+      }
+
+      const sky = ctx.createLinearGradient(0, 0, 0, 145);
+      sky.addColorStop(0, dark ? "#0d1c48" : "#83c3f6");
+      sky.addColorStop(.48, dark ? "#364e8b" : "#d2edff");
+      sky.addColorStop(1, dark ? "#9576a6" : "#ffdfbd");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 600, 200);
+
+      if (dark) {
+        ctx.fillStyle = "#ffffffc0";
+        for (let i = 0; i < 95; i++) {
+          const radius = random() * .9 + .2;
+          ctx.beginPath();
+          ctx.arc(random() * 600, random() * 116, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        ctx.strokeStyle = "#24466f";
+        ctx.lineWidth = 1.4;
+        for (const [x, y, size] of [[304, 52, 6], [328, 40, 8], [344, 60, 5]]) {
+          ctx.beginPath();
+          ctx.moveTo(x - size, y - 2);
+          ctx.quadraticCurveTo(x - 2, y - 2, x, y + 2);
+          ctx.quadraticCurveTo(x + 2, y - 2, x + size, y - 3);
+          ctx.stroke();
+        }
+      }
+
+      ctx.save();
+      ctx.fillStyle = dark ? "#f0f6ff" : "#fff9df";
+      ctx.shadowColor = dark ? "#97ccff" : "#fff9c9";
+      ctx.shadowBlur = 70;
+      ctx.beginPath();
+      ctx.arc(168, 65, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      function pine(x, y, height) {
+        const top = y - height;
+        const width = height * (.12 + random() * .08);
+        ctx.moveTo(x, top);
+        for (let level = 1; level <= 10; level++) {
+          const depth = level / 10;
+          ctx.lineTo(x + width * depth, top + height * depth);
+          ctx.lineTo(x + width * depth * .45, top + height * (depth - .06));
+        }
+        ctx.lineTo(x, y + 3);
+        for (let level = 10; level >= 1; level--) {
+          const depth = level / 10;
+          ctx.lineTo(x - width * depth * .45, top + height * (depth - .06));
+          ctx.lineTo(x - width * depth, top + height * depth);
+        }
+        ctx.closePath();
+      }
+
+      // Each ridge is defined by its heights at equally spaced points across the cover.
+      function ridge(heights, color, roughness, treeHeight = 0) {
+        const trees = [];
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, 200);
+        let noise = 0;
+        for (let x = 0; x < 600; x++) {
+          const position = x / 600 * (heights.length - 1);
+          const i = Math.floor(position);
+          noise = noise * .9 + (random() - .5) * roughness;
+          const y = heights[i] + (heights[i + 1] - heights[i]) * (position - i) + noise;
+          ctx.lineTo(x, y);
+          if (treeHeight && random() < .42) {
+            const scale = .3 + Math.abs(x - 300) / 300;
+            trees.push([x, y, treeHeight * scale * (.16 + random() ** 3)]);
+          }
+        }
+        ctx.lineTo(600, 200);
+        ctx.closePath();
+        for (const tree of trees) pine(...tree);
+        ctx.fill();
+      }
+
+      seed = 246;
+      ridge([75, 93, 66, 98, 115, 100, 81, 108, 94, 66, 92, 64, 87], dark ? "#45588a" : "#a2c6e4", 3);
+      ridge([92, 74, 95, 113, 128, 119, 108, 123, 104, 89, 68, 99, 89], dark ? "#324676" : "#79a8d1", 2.4);
+      ridge([90, 115, 128, 145, 142, 136, 121, 110, 89], dark ? "#203660" : "#538ab7", 1.2, 8);
+      ridge([105, 134, 142, 158, 176, 145, 137, 116, 103], dark ? "#17294d" : "#306490", 1, 19);
+      ridge([138, 149, 166, 177, 192, 175, 154, 142, 123], dark ? "#0e1d3b" : "#194369", 1, 35);
+      ridge([160, 179, 194, 208, 197, 177, 161], dark ? "#07142b" : "#0c2c50", 1, 72);
+    }
+
+    const theme = document.getElementById("theme");
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    let preference;
+    try {
+      preference = localStorage.getItem("profile-theme");
+    } catch {
+      // Local files can have storage disabled.
+    }
+
+    function applyTheme(dark) {
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      theme.setAttribute("aria-checked", String(dark));
+      theme.title = dark ? "Switch to light mode" : "Switch to dark mode";
+      drawLandscape(dark);
+      drawSkills(dark);
+    }
+
+    applyTheme(preference ? preference === "dark" : systemTheme.matches);
+    theme.addEventListener("click", () => {
+      applyTheme(document.documentElement.dataset.theme !== "dark");
+      preference = document.documentElement.dataset.theme;
+      try {
+        localStorage.setItem("profile-theme", preference);
+      } catch {
+        // The switch still works for this visit.
+      }
+    });
+    systemTheme.addEventListener("change", event => {
+      if (!preference) applyTheme(event.matches);
+    });
+  </script>
+</body>
+</html>
